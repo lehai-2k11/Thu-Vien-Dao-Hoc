@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name if category else "Chuyên mục" }} – Thư Viện Đạo Học{% endblock %}
+{% block content %}
+<section class="page-intro">
+  <span class="eyebrow">THƯ VIỆN ĐẠO HỌC</span>
+  <h1>{{ category.name if category else "Các chuyên mục" }}</h1>
+  <p>{{ category.description if category and category.description else "Những miền nội dung được sắp xếp để tiện đọc, tra cứu và suy ngẫm." }}</p>
+</section>
+{% if category %}
+  {% if articles %}
+  <div class="article-list page-list">
+    {% for article in articles %}
+    <article class="article-row">
+      <div class="article-date">{{ article.published_at.strftime("%d.%m.%Y") if article.published_at else "BÀI VIẾT" }}</div>
+      <div class="article-info">
+        <h3><a href="/bai-viet/{{ article.slug }}">{{ article.title }}</a></h3>
+        <p>{{ article.excerpt or "" }}</p>
+      </div>
+      <a class="row-arrow" href="/bai-viet/{{ article.slug }}">↗</a>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}<div class="quiet-note">Chuyên mục này chưa có bài viết công khai.</div>{% endif %}
+{% else %}
+  {% if categories %}
+  <div class="category-grid page-grid">
+    {% for item in categories %}
+    <a class="category-card" href="/chuyen-muc/{{ item.slug }}">
+      <span class="card-index">{{ "%02d"|format(loop.index) }}</span>
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.description or "" }}</p>
+      <span class="card-arrow">↗</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}<div class="quiet-note">Các chuyên mục sẽ được cập nhật tại đây.</div>{% endif %}
+{% endif %}
+{% endblock %}

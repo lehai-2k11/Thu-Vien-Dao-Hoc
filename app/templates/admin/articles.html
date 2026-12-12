@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Quản lý bài viết{% endblock %}{% block content %}
+<div class="admin-nav"><a href="/admin">Tổng quan</a><a href="/admin/chuyen-muc">Chuyên mục</a><a href="/admin/ho-so">Hồ sơ</a></div>
+<div class="split"><h1>Bài viết</h1><a class="button" href="/admin/bai-viet/moi">+ Viết bài</a></div>
+<table><tr><th>Tiêu đề</th><th>Chuyên mục</th><th>Trạng thái</th><th>Lượt đọc</th><th></th></tr>{% for a in articles %}<tr><td>{{a.title}}</td><td>{{a.category_name or '—'}}</td><td>{{'Đã đăng' if a.status=='published' else 'Bản nháp'}}</td><td>{{a.views}}</td><td><a href="/admin/bai-viet/{{a.id}}/sua">Sửa</a><form class="inline" method="post" action="/admin/bai-viet/{{a.id}}/xoa" onsubmit="return confirm('Xóa bài viết này?')"><input type="hidden" name="csrf" value="{{csrf}}"><button class="danger">Xóa</button></form></td></tr>{% endfor %}</table>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Biên tập bài viết{% endblock %}{% block content %}
+<div class="admin-nav"><a href="/admin">Tổng quan</a><a href="/admin/bai-viet">Bài viết</a></div><h1>{{'Sửa bài viết' if article else 'Viết bài mới'}}</h1>
+<form class="editor" method="post" action="{{'/admin/bai-viet/'+(article.id|string)+'/sua' if article else '/admin/bai-viet/moi'}}">
+<input type="hidden" name="csrf" value="{{csrf}}"><label>Tiêu đề</label><input name="title" value="{{article.title if article else ''}}" required>
+<label>Chuyên mục</label><select name="category_id"><option value="">Chưa phân loại</option>{% for c in categories %}<option value="{{c.id}}" {% if article and article.category_id==c.id %}selected{% endif %}>{{c.name}}</option>{% endfor %}</select>
+<label>Mô tả ngắn</label><textarea name="excerpt" rows="3">{{article.excerpt if article else ''}}</textarea>
+<label>Nội dung (Markdown)</label><p class="hint">Dùng ## cho tiêu đề, **chữ đậm**, *chữ nghiêng*, - cho danh sách.</p><textarea class="body-editor" name="body" rows="22">{{article.body if article else ''}}</textarea>
+<label>Trạng thái</label><select name="status"><option value="draft" {% if not article or article.status=='draft' %}selected{% endif %}>Bản nháp</option><option value="published" {% if article and article.status=='published' %}selected{% endif %}>Đăng công khai</option></select>
+<label>Thời điểm đăng (để trống = hiện tại)</label><input name="published_at" placeholder="2026-12-12T08:00:00+07:00" value="{{article.published_at.isoformat() if article and article.published_at else ''}}">
+<button>Lưu bài viết</button></form>{% endblock %}

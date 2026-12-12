@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Tìm kiếm · Thư Viện Đạo Học{% endblock %}{% block content %}
+<h1>Tìm kiếm</h1><form class="search" action="/tim-kiem"><input name="q" value="{{q}}" placeholder="Nhập từ khóa"><button>Tìm</button></form>
+{% for a in results %}<article class="article-card"><small>{{a.category_name or 'Ghi chép'}}</small><h3><a href="/bai-viet/{{a.slug}}">{{a.title}}</a></h3><p>{{a.excerpt}}</p></article>{% else %}{% if q %}<p>Không tìm thấy bài viết phù hợp.</p>{% endif %}{% endfor %}{% endblock %}

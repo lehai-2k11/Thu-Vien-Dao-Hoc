@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}{{category.name}} · Thư Viện Đạo Học{% endblock %}{% block content %}
+<p class="eyebrow"><a href="/">Trang chủ</a> / Chuyên mục</p><h1>{{category.name}}</h1><p>{{category.description}}</p>
+{% if children %}<h2>Chuyên mục nhỏ</h2><div class="grid">{% for c in children %}<a class="tile" href="/chuyen-muc/{{c.slug}}"><h3>{{c.name}}</h3><p>{{c.description}}</p></a>{% endfor %}</div>{% endif %}
+<h2>Bài viết</h2>{% for a in articles %}<article class="article-card"><h3><a href="/bai-viet/{{a.slug}}">{{a.title}}</a></h3><p>{{a.excerpt}}</p></article>{% else %}<p>Chưa có bài viết trong chuyên mục này.</p>{% endfor %}{% endblock %}

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Thư Viện Đạo Học{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body><header class="site-head"><a class="brand" href="/">Thư Viện Đạo Học</a>
+<nav><a href="/">Trang chủ</a><a href="/gioi-thieu">Giới thiệu</a><a href="/admin">Quản trị</a></nav></header>
+<main class="container">{% block content %}{% endblock %}</main>
+<footer>Thư Viện Đạo Học · Ghi chép và suy ngẫm về Đạo</footer>
+<button class="theme" id="themeToggle" aria-label="Đổi giao diện">◐</button>
+<script>const t=document.getElementById('themeToggle');const saved=localStorage.getItem('dao-theme');if(saved==='dark')document.body.classList.add('dark');t.onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('dao-theme',document.body.classList.contains('dark')?'dark':'light')}</script>
+</body></html>

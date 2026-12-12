@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Bảng quản trị{% endblock %}{% block content %}
+<div class="admin-nav"><a href="/admin">Tổng quan</a><a href="/admin/bai-viet">Bài viết</a><a href="/admin/chuyen-muc">Chuyên mục</a><a href="/admin/ho-so">Hồ sơ</a><form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{csrf}}"><button class="link-button">Đăng xuất</button></form></div>
+<h1>Tổng quan</h1><div class="stats"><div><b>{{stats.published}}</b><span>Bài đã đăng</span></div><div><b>{{stats.drafts}}</b><span>Bản nháp</span></div><div><b>{{stats.views}}</b><span>Lượt đọc</span></div></div>
+<h2>Bài được đọc nhiều</h2>{% for a in popular %}<p><a href="/bai-viet/{{a.slug}}">{{a.title}}</a> — {{a.views}} lượt</p>{% endfor %}{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><p class="eyebrow">TĨNH TÂM · QUAN SÁT · SUY NGẪM</p><h1>Đọc để hiểu. Ngẫm để sáng.</h1>
+<p>Một thư viện ghi chép về Đạo Đức Kinh, Kinh Dịch và con đường tu dưỡng của người quân tử.</p>
+<form class="search" action="/tim-kiem"><input name="q" placeholder="Tìm bài viết..." required><button>Tìm kiếm</button></form></section>
+<h2>Chuyên mục</h2><div class="grid">{% for c in categories %}<a class="tile" href="/chuyen-muc/{{c.slug}}"><h3>{{c.name}}</h3><p>{{c.description or 'Những bài viết và suy ngẫm liên quan.'}}</p><small>{{c.article_count}} bài viết</small></a>{% else %}<p>Chưa có chuyên mục.</p>{% endfor %}</div>
+<h2>Bài viết mới</h2><div class="article-list">{% for a in articles %}<article class="article-card"><small>{{a.category_name or 'Ghi chép'}} · {{a.published_at.strftime('%d/%m/%Y') if a.published_at else ''}}</small><h3><a href="/bai-viet/{{a.slug}}">{{a.title}}</a></h3><p>{{a.excerpt}}</p></article>{% else %}<p>Các bài viết sẽ được cập nhật tại đây.</p>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Hồ sơ quản trị{% endblock %}{% block content %}
+<div class="admin-nav"><a href="/admin">Tổng quan</a><a href="/admin/bai-viet">Bài viết</a></div><h1>Hồ sơ quản trị</h1>
+{% if error %}<p class="error">{{error}}</p>{% endif %}{% if success %}<p class="success">{{success}}</p>{% endif %}
+<form class="admin-box" method="post"><input type="hidden" name="csrf" value="{{csrf}}"><label>Tên đăng nhập mới</label><input name="username" value="{{admin.username}}" required><label>Mật khẩu hiện tại</label><input type="password" name="old_password" required><label>Mật khẩu mới (để trống nếu không đổi)</label><input type="password" name="new_password" minlength="12"><button>Cập nhật</button></form>{% endblock %}

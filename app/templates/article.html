@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}{{article.title}} · Thư Viện Đạo Học{% endblock %}{% block content %}
+<p class="eyebrow"><a href="/">Trang chủ</a> / <a href="/chuyen-muc/{{article.category_slug}}">{{article.category_name or 'Ghi chép'}}</a></p>
+<article class="prose"><h1>{{article.title}}</h1><p class="meta">{{article.published_at.strftime('%d/%m/%Y') if article.published_at else ''}} · {{article.views}} lượt đọc</p>{% if article.excerpt %}<p class="lead">{{article.excerpt}}</p>{% endif %}<div class="body">{{rendered|safe}}</div></article>
+{% if related %}<hr><h2>Bài viết liên quan</h2>{% for a in related %}<p><a href="/bai-viet/{{a.slug}}">{{a.title}}</a></p>{% endfor %}{% endif %}{% endblock %}

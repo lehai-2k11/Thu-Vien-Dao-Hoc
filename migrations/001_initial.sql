@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS admins (
+ id BIGSERIAL PRIMARY KEY, username VARCHAR(80) UNIQUE NOT NULL,
+ password_hash TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS categories (
+ id BIGSERIAL PRIMARY KEY, parent_id BIGINT REFERENCES categories(id) ON DELETE SET NULL,
+ name VARCHAR(160) NOT NULL, slug VARCHAR(180) UNIQUE NOT NULL,
+ description TEXT NOT NULL DEFAULT '', sort_order INT NOT NULL DEFAULT 0,
+ visible BOOLEAN NOT NULL DEFAULT TRUE, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS articles (
+ id BIGSERIAL PRIMARY KEY, category_id BIGINT REFERENCES categories(id) ON DELETE SET NULL,
+ title VARCHAR(240) NOT NULL, slug VARCHAR(260) UNIQUE NOT NULL,
+ excerpt TEXT NOT NULL DEFAULT '', body TEXT NOT NULL DEFAULT '',
+ status VARCHAR(20) NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','published')),
+ published_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+ views BIGINT NOT NULL DEFAULT 0,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+ updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_articles_public ON articles(status,published_at DESC);
+CREATE INDEX IF NOT EXISTS idx_articles_category ON articles(category_id);
+CREATE INDEX IF NOT EXISTS idx_categories_parent ON categories(parent_id);
